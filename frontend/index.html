@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinSage – Intelligent Investment Advisory Expert System</title>
+  <meta name="description" content="AI-powered rule-based investment advisory system. Get personalized portfolio recommendations using Prolog expert system inference." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Space Grotesk', 'sans-serif'] },
+          colors: {
+            accent:  '#6366f1',
+            accent2: '#8b5cf6',
+            surface: '#111318',
+            surface2:'#1a1d27',
+            bg:      '#0a0b0f',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-bg text-white">
+
+<!-- ═══════════════════════════════════════════════
+     LOADING SCREEN
+════════════════════════════════════════════════ -->
+<div id="loading-screen">
+  <div class="loader-ring mb-6"></div>
+  <p class="gradient-text text-xl font-bold font-display mb-2">FinSage</p>
+  <p class="text-slate-500 text-sm">Initializing Expert System…</p>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     MARKET TICKER
+════════════════════════════════════════════════ -->
+<div class="ticker-container">
+  <div class="ticker-track" id="ticker-track"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════════════ -->
+<nav class="px-6 py-4">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent to-accent2 flex items-center justify-center text-white font-black text-sm">FS</div>
+      <span class="font-display font-700 text-lg tracking-tight">FinSage</span>
+      <span class="hidden sm:inline text-xs text-slate-500 bg-surface2 px-2 py-1 rounded-full border border-white/5">Expert System</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-2 text-sm text-slate-400">
+        <span class="pulse-dot"></span>
+        <span id="prolog-status" class="text-xs">Connecting…</span>
+      </div>
+      <button onclick="scrollToForm()" class="btn-primary text-sm px-5 py-2.5">Analyze Portfolio</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     HERO SECTION
+════════════════════════════════════════════════ -->
+<section class="relative overflow-hidden px-6 py-24 text-center">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="relative z-10 max-w-4xl mx-auto">
+    <div class="inline-flex items-center gap-2 bg-surface border border-white/10 rounded-full px-4 py-2 text-sm text-slate-400 mb-8">
+      <span class="text-accent">⚡</span>
+      Rule-Based Prolog Expert System • Not ML
+    </div>
+
+    <h1 class="text-5xl sm:text-7xl font-black font-display leading-tight mb-6">
+      <span class="gradient-text">Intelligent</span><br/>
+      Investment Advisory
+    </h1>
+    <p class="text-slate-400 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+      A professional expert system that uses <strong class="text-white">Prolog inference rules</strong> to analyze your investor profile and recommend an optimal portfolio allocation.
+    </p>
+
+    <div class="flex flex-wrap gap-4 justify-center mb-16">
+      <button onclick="scrollToForm()" class="btn-primary px-8 py-4 text-base">
+        Start Assessment →
+      </button>
+      <button onclick="document.getElementById('how-it-works').scrollIntoView({behavior:'smooth'})" class="btn-secondary px-8 py-4 text-base">
+        How It Works
+      </button>
+    </div>
+
+    <!-- Hero Stats -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
+      <div class="stat-card text-center">
+        <div class="text-2xl font-black gradient-text font-display">50+</div>
+        <div class="text-xs text-slate-500 mt-1">Prolog Rules</div>
+      </div>
+      <div class="stat-card text-center">
+        <div class="text-2xl font-black gradient-text font-display">6</div>
+        <div class="text-xs text-slate-500 mt-1">Asset Classes</div>
+      </div>
+      <div class="stat-card text-center">
+        <div class="text-2xl font-black gradient-text font-display">4</div>
+        <div class="text-xs text-slate-500 mt-1">Investor Types</div>
+      </div>
+      <div class="stat-card text-center">
+        <div class="text-2xl font-black gradient-text font-display">100%</div>
+        <div class="text-xs text-slate-500 mt-1">Rule-Based</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════════
+     HOW IT WORKS
+════════════════════════════════════════════════ -->
+<section id="how-it-works" class="px-6 py-20">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <h2 class="text-3xl font-black font-display mb-3">How It Works</h2>
+      <p class="text-slate-400">Expert system inference in 4 steps</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="form-card text-center">
+        <div class="text-3xl mb-4">📝</div>
+        <h3 class="font-bold mb-2">1. Profile Input</h3>
+        <p class="text-slate-400 text-sm">Fill in your investor profile including risk appetite, goals, and experience.</p>
+      </div>
+      <div class="form-card text-center">
+        <div class="text-3xl mb-4">🧠</div>
+        <h3 class="font-bold mb-2">2. Prolog Inference</h3>
+        <p class="text-slate-400 text-sm">SWI-Prolog fires inference rules against the knowledge base to classify your profile.</p>
+      </div>
+      <div class="form-card text-center">
+        <div class="text-3xl mb-4">📊</div>
+        <h3 class="font-bold mb-2">3. Portfolio Generation</h3>
+        <p class="text-slate-400 text-sm">Asset allocation rules produce a tailored portfolio across 6 asset classes.</p>
+      </div>
+      <div class="form-card text-center">
+        <div class="text-3xl mb-4">💡</div>
+        <h3 class="font-bold mb-2">4. Explanation</h3>
+        <p class="text-slate-400 text-sm">The explanation engine tells you exactly WHY each recommendation was made.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════════════════════════════════
+     ASSESSMENT FORM
+════════════════════════════════════════════════ -->
+<section id="assessment-form" class="px-6 py-20">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-14">
+      <h2 class="text-3xl font-black font-display mb-3">Investor Assessment</h2>
+      <p class="text-slate-400">Answer 8 questions to receive your personalized portfolio recommendation</p>
+    </div>
+
+    <form id="invest-form" class="grid lg:grid-cols-2 gap-6">
+
+      <!-- Risk Appetite -->
+      <div class="form-card">
+        <label class="form-label">🎯 Risk Appetite</label>
+        <p class="text-xs text-slate-500 mb-4">How much risk are you comfortable taking with your investments?</p>
+        <div class="radio-group grid-cols-1">
+          <div class="radio-card">
+            <input type="radio" name="risk_appetite" id="ra-low" value="low">
+            <label for="ra-low"><span class="dot"></span><span>🟢 Low — I prefer safety over returns</span></label>
+          </div>
+          <div class="radio-card">
+            <input type="radio" name="risk_appetite" id="ra-med" value="medium" checked>
+            <label for="ra-med"><span class="dot"></span><span>🟡 Medium — Balanced risk and reward</span></label>
+          </div>
+          <div class="radio-card">
+            <input type="radio" name="risk_appetite" id="ra-high" value="high">
+            <label for="ra-high"><span class="dot"></span><span>🔴 High — I can handle big swings</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Investment Horizon -->
+      <div class="form-card">
+        <label class="form-label">⏳ Investment Horizon</label>
+        <p class="text-xs text-slate-500 mb-4">How long do you plan to stay invested?</p>
+        <div class="radio-group grid-cols-1">
+          <div class="radio-card">
+            <input type="radio" name="investment_horizon" id="ih-short" value="short_term">
+            <label for="ih-short"><span class="dot"></span><span>📅 Short-term (under 2 years)</span></label>
+          </div>
+          <div class="radio-card">
+            <input type="radio" name="investment_horizon" id="ih-med" value="medium_term" checked>
+            <label for="ih-med"><span class="dot"></span><span>📆 Medium-term (2–5 years)</span></label>
+          </div>
+          <div class="radio-card">
+            <input type="radio" name="investment_horizon" id="ih-long" value="long_term">
+            <label for="ih-long"><span class="dot"></span><span>🗓️ Long-term (5+ years)</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Monthly Income -->
+      <div class="form-card">
+        <label class="form-label">💰 Monthly Income</label>
+        <p class="text-xs text-slate-500 mb-3">Your approximate monthly take-home income</p>
+        <select name="monthly_income" id="monthly-income" class="form-select">
+          <option value="below_30k">Below ₹30,000</option>
+          <option value="from_30_to_60k" selected>₹30,000 – ₹60,000</option>
+          <option value="from_60_to_100k">₹60,000 – ₹1,00,000</option>
+          <option value="above_100k">Above ₹1,00,000</option>
+        </select>
+        <div class="mt-4">
+          <label class="form-label">Investable Amount (% of income)</label>
+          <input type="range" id="invest-pct" min="5" max="60" value="20" class="mt-1" oninput="document.getElementById('invest-pct-val').textContent=this.value+'%'">
+          <div class="range-labels"><span>5%</span><span id="invest-pct-val" class="text-accent font-semibold">20%</span><span>60%</span></div>
+        </div>
+      </div>
+
+      <!-- Investment Goal -->
+      <div class="form-card">
+        <label class="form-label">🏆 Investment Goal</label>
+        <p class="text-xs text-slate-500 mb-3">What is your primary investment objective?</p>
+        <select name="investment_goal" id="investment-goal" class="form-select">
+          <option value="capital_preservation">🛡️ Capital Preservation</option>
+          <option value="regular_income">💵 Regular Income</option>
+          <option value="wealth_accumulation" selected>📈 Wealth Accumulation</option>
+          <option value="aggressive_growth">🚀 Aggressive Growth</option>
+        </select>
+      </div>
+
+      <!-- Sector Interest -->
+      <div class="form-card">
+        <label class="form-label">🏭 Sector Interest</label>
+        <p class="text-xs text-slate-500 mb-3">Which sector interests you the most?</p>
+        <select name="sector_interest" id="sector-interest" class="form-select">
+          <option value="technology">💻 Technology</option>
+          <option value="healthcare">🏥 Healthcare</option>
+          <option value="energy">⚡ Energy</option>
+          <option value="finance" selected>🏦 Finance & Banking</option>
+          <option value="real_estate">🏠 Real Estate</option>
+          <option value="commodities">🥇 Commodities</option>
+        </select>
+      </div>
+
+      <!-- Volatility Tolerance -->
+      <div class="form-card">
+        <label class="form-label">📉 Volatility Tolerance</label>
+        <p class="text-xs text-slate-500 mb-4">How do you react to sharp price swings?</p>
+        <div class="radio-group grid-cols-1">
+          <div class="radio-card">
+            <input type="radio" name="volatility_tolerance" id="vt-low" value="low">
+            <label for="vt-low"><span class="dot"></span><span>😰 Low — I panic at losses</span></label>
+          </div>
+          <div class="radio-card">
+            <input type="radio" name="volatility_tolerance" id="vt-med" value="medium" checked>
+            <label for="vt-med"><span class="dot"></span><span>😐 Medium — I stay cautiously invested</span></label>
+          </div>
+          <div class="radio-card">
+            <input type="radio" name="volatility_tolerance" id="vt-high" value="high">
+            <label for="vt-high"><span class="dot"></span><span>😎 High — I buy the dip</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Experience Level -->
+      <div class="form-card">
+        <label class="form-label">🎓 Experience Level</label>
+        <p class="text-xs text-slate-500 mb-4">How experienced are you as an investor?</p>
+        <div class="radio-group grid-cols-1">
+          <div class="radio-card">
+            <input type="radio" name="experience_level" id="el-beg" value="beginner" checked>
+            <label for="el-beg"><span class="dot"></span><span>🌱 Beginner — Just starting out</span></label>
+          </div>
+          <div class="radio-card">
+            <input type="radio" name="experience_level" id="el-int" value="intermediate">
+            <label for="el-int"><span class="dot"></span><span>📚 Intermediate — Some experience</span></label>
+          </div>
+          <div class="radio-card">
+            <input type="radio" name="experience_level" id="el-exp" value="experienced">
+            <label for="el-exp"><span class="dot"></span><span>🧠 Experienced — Seasoned investor</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preferred Type -->
+      <div class="form-card">
+        <label class="form-label">🗂️ Preferred Investment Type</label>
+        <p class="text-xs text-slate-500 mb-4">Overall investment approach preference</p>
+        <div class="radio-group grid-cols-1">
+          <div class="radio-card">
+            <input type="radio" name="preferred_type" id="pt-safe" value="safe">
+            <label for="pt-safe"><span class="dot"></span><span>🔒 Safe — FDs, Bonds, Govt. Securities</span></label>
+          </div>
+          <div class="radio-card">
+            <input type="radio" name="preferred_type" id="pt-bal" value="balanced" checked>
+            <label for="pt-bal"><span class="dot"></span><span>⚖️ Balanced — Mix of safe & growth</span></label>
+          </div>
+          <div class="radio-card">
+            <input type="radio" name="preferred_type" id="pt-agg" value="aggressive">
+            <label for="pt-agg"><span class="dot"></span><span>🔥 Aggressive — Stocks & High-growth ETFs</span></label>
+          </div>
+        </div>
+      </div>
+
+    </form>
+
+    <!-- Submit -->
+    <div class="text-center mt-10">
+      <button id="analyze-btn" onclick="analyzePortfolio()" class="btn-primary px-12 py-4 text-base">
+        🧠 Analyze with Prolog Expert System
+      </button>
+      <p class="text-xs text-slate-500 mt-3">Powered by SWI-Prolog inference engine · Rule-based · Not ML</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     RESULTS SECTION (hidden until analysis)
+════════════════════════════════════════════════ -->
+<div id="results-section" class="hidden">
+  <div class="section-divider"></div>
+
+  <!-- Risk Analysis Panel -->
+  <section class="px-6 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl font-black font-display mb-3">Risk Analysis</h2>
+        <p class="text-slate-400">Prolog inference results for your investor profile</p>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-6 mb-10">
+        <!-- Risk Score -->
+        <div class="result-card text-center flex flex-col items-center gap-4">
+          <p class="text-slate-400 text-sm font-medium uppercase tracking-widest">Risk Score</p>
+          <div id="score-badge" class="score-badge"></div>
+          <canvas id="riskMeterChart" width="200" height="110"></canvas>
+          <p class="text-xs text-slate-500">Out of 100 points</p>
+        </div>
+
+        <!-- Investor Type -->
+        <div class="result-card text-center flex flex-col items-center justify-center gap-4">
+          <p class="text-slate-400 text-sm font-medium uppercase tracking-widest">Investor Type</p>
+          <div class="text-6xl" id="type-emoji">⚖️</div>
+          <div id="type-badge" class="type-badge"></div>
+          <p class="text-slate-400 text-sm" id="type-desc"></p>
+        </div>
+
+        <!-- Diversification -->
+        <div class="result-card text-center flex flex-col items-center justify-center gap-4">
+          <p class="text-slate-400 text-sm font-medium uppercase tracking-widest">Diversification</p>
+          <div class="text-6xl">🎯</div>
+          <div id="div-score" class="text-4xl font-black font-display gradient-text"></div>
+          <p class="text-xs text-slate-500">Portfolio Diversity Rating</p>
+          <div id="engine-badge" class="text-xs px-3 py-1 rounded-full border"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Portfolio Allocation -->
+  <section class="px-6 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl font-black font-display mb-3">Portfolio Allocation</h2>
+        <p class="text-slate-400">Recommended asset distribution based on Prolog rules</p>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <!-- Pie Chart -->
+        <div class="result-card flex flex-col items-center">
+          <canvas id="portfolioChart" width="340" height="340"></canvas>
+        </div>
+
+        <!-- Allocation Bars -->
+        <div class="result-card">
+          <h3 class="font-bold text-lg mb-6">Asset Breakdown</h3>
+          <div id="allocation-bars" class="space-y-5"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Sector Recommendations -->
+  <section class="px-6 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-black font-display mb-3">Sector Recommendations</h2>
+        <p class="text-slate-400">Sectors aligned with your profile and interests</p>
+      </div>
+      <div id="sector-tags" class="flex flex-wrap gap-3 justify-center"></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Warnings -->
+  <section id="warnings-section" class="px-6 py-20 hidden">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-black font-display mb-3">⚠️ Risk Warnings</h2>
+        <p class="text-slate-400">Detected by the Prolog warning rules engine</p>
+      </div>
+      <div id="warnings-list" class="space-y-4 max-w-3xl mx-auto"></div>
+    </div>
+  </section>
+
+  <!-- Explanations -->
+  <section class="px-6 py-20">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-black font-display mb-3">💡 Explanation Engine</h2>
+        <p class="text-slate-400">Why these recommendations were generated</p>
+      </div>
+      <div id="explanations-list" class="space-y-4 max-w-3xl mx-auto"></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- Report Download -->
+  <section id="report-section" class="px-6 py-16">
+    <div class="max-w-3xl mx-auto glass-strong rounded-2xl p-10 text-center">
+      <div class="text-5xl mb-4">📄</div>
+      <h2 class="text-2xl font-black font-display mb-3">Download Your Report</h2>
+      <p class="text-slate-400 mb-8">Get a full PDF-style investment report with all recommendations and explanations.</p>
+      <button onclick="downloadReport()" class="btn-primary px-10 py-4">
+        ⬇️ Download Investment Report
+      </button>
+    </div>
+  </section>
+
+</div><!-- end #results-section -->
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════════ -->
+<footer class="border-t border-white/5 px-6 py-10 text-center">
+  <p class="gradient-text font-black text-lg font-display mb-2">FinSage</p>
+  <p class="text-slate-500 text-sm">Intelligent Investment Advisory Expert System · Built with SWI-Prolog + Node.js + Chart.js</p>
+  <p class="text-slate-600 text-xs mt-3">This is an expert system for educational/demo purposes only. Not financial advice.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
